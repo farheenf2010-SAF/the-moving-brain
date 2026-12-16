@@ -59,7 +59,7 @@ In `js/data.js`:
 
 ## Colour palette
 
-Cream and burgundy: a cream page (`#faf6ee`) with burgundy accents (`#7d1a2e`) and a touch of champagne gold (`#c9a46a`), on a deep burgundy 3D stage. Headings use Fraunces, body text Atkinson Hyperlegible. Each brain region keeps its own distinct colour so they are easy to tell apart, and pill text switches between dark and light automatically for contrast.
+Cream and burgundy: a cream page (`#faf6ee`) with burgundy accents (`#7d1a2e`) and a touch of champagne gold (`#c9a46a`), on a deep burgundy 3D stage. All text uses Source Serif 4, a classic Times-style serif made for screens (falls back to Times New Roman). Each brain region keeps its own distinct colour so they are easy to tell apart, and pill text switches between dark and light automatically for contrast.
 
 ## Accuracy notes
 

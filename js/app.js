@@ -348,7 +348,7 @@ function drawDemo(){
  g.beginPath();g.roundRect?g.roundRect(-9,-6,18,16,4):g.rect(-9,-6,18,16);g.fill();g.stroke();
  for(let k=0;k<4;k++){g.fillRect(-8+k*4.6,-15,3.4,9)}g.fillRect(8,-3,7,3.4);g.restore();
  if(D.flash>0.05){g.fillStyle=`rgba(74,222,128,${D.flash*0.25})`;g.fillRect(0,0,W,H)}
- g.fillStyle="#e6c4cc";g.font="12px Atkinson Hyperlegible, sans-serif";g.fillText("dashed: what you imagine   red: what the decoder reads",10,H-10);
+ g.fillStyle="#e6c4cc";g.font="13px 'Source Serif 4', 'Times New Roman', serif";g.fillText("dashed: what you imagine   red: what the decoder reads",10,H-10);
  // raster scroll
  const sh=2*D.dpr;rx.drawImage(ras,-sh,0);rx.fillStyle="#1a070d";rx.fillRect(ras.width-sh,0,sh,ras.height);
  const rh=ras.height/N;for(let i=0;i<N;i++)if(D.spk[i]){rx.fillStyle=neur[i].c;rx.fillRect(ras.width-sh,i*rh+1,sh,Math.max(1,rh-2))}
@@ -419,7 +419,7 @@ function drawHand(dt){const k=1-Math.exp(-dt*7);for(let i=0;i<5;i++)A.flex[i]+=(
  const L=[44,58,64,60,48],X=[0,-27,-9,9,27];
  for(let i=1;i<5;i++){const fl=A.flex[i],vis=L[i]*(1-0.72*fl);g.save();g.translate(X[i],-90);g.rotate((i-2.5)*0.13*(1-fl));for(let j=0;j<3;j++)seg(vis/3+2,13-j);g.restore()}
  {const fl=A.flex[0];g.save();g.translate(-34,-48);g.rotate(-1.0+1.45*fl);for(let j=0;j<2;j++)seg(L[0]*(1-0.25*fl)/2+2,14-j);g.restore()}
- g.restore();g.fillStyle="#e6c4cc";g.font="12px Atkinson Hyperlegible, sans-serif";g.fillText(A.pred>=0?"Command: "+MOVES[A.pred][0]:"Waiting for a command",10,18);}
+ g.restore();g.fillStyle="#e6c4cc";g.font="13px 'Source Serif 4', 'Times New Roman', serif";g.fillText(A.pred>=0?"Command: "+MOVES[A.pred][0]:"Waiting for a command",10,18);}
 showProbs();
 
 let last=performance.now(),fr=0,intro=matchMedia("(prefers-reduced-motion: reduce)").matches?1:0;
