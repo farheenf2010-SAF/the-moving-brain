@@ -69,9 +69,9 @@ const cortex=new THREE.Mesh(cg,cmat);root.add(cortex);
 {const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(199,44,90,.38)");gr.addColorStop(1,"rgba(199,44,90,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);
  const fl=new THREE.Mesh(new THREE.PlaneGeometry(3.2,3.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));fl.rotation.x=-Math.PI/2;fl.position.y=-1.55;root.add(fl);}
 const dust=(()=>{const n=700,pos=new Float32Array(n*3),col=new Float32Array(n*3);const a=new THREE.Color("#c9566b"),b=new THREE.Color("#f1dfc0");
- for(let i=0;i<n;i++){const r=2.2+Math.random()*3.5,t=Math.random()*6.283,u=Math.acos(2*Math.random()-1);pos.set([r*Math.sin(u)*Math.cos(t),r*Math.cos(u)*0.7,r*Math.sin(u)*Math.sin(t)],i*3);const c=a.clone().lerp(b,Math.random());col.set([c.r,c.g,c.b],i*3)}
+ for(let i=0;i<n;i++){const r=16+Math.random()*10,t=Math.random()*6.283,u=Math.acos(2*Math.random()-1);pos.set([r*Math.sin(u)*Math.cos(t),r*Math.cos(u)*0.7,r*Math.sin(u)*Math.sin(t)],i*3);const c=a.clone().lerp(b,Math.random());col.set([c.r,c.g,c.b],i*3)}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setAttribute("color",new THREE.BufferAttribute(col,3));
- const p=new THREE.Points(g,new THREE.PointsMaterial({size:0.025,vertexColors:true,transparent:true,opacity:0.7,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(p);return p})();
+ const p=new THREE.Points(g,new THREE.PointsMaterial({size:0.14,map:(()=>{const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d"),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(0.4,"rgba(255,255,255,.5)");gr.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=gr;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})(),vertexColors:true,transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(p);return p})();
 const cn=cg.attributes.normal;
 
 /* other structures */
@@ -430,7 +430,6 @@ function loop(now){
  if(st.tab==="demo"){stepDemo(dt);drawDemo();paint();}
  else if(st.tab==="ai"){drawSig(dt);drawHand(dt);const want=A.think>0?0.9:A.think===0?0.3:0.1;st.act+=(want-st.act)*Math.min(1,dt*3);st.touch=0;paint();}
  else if(st.tab==="explore"&&st.sel>=0&&(fr=(fr+1)%2)===0)paint();
- dust.rotation.y+=dt*0.02;
  if(intro<1){intro=Math.min(1,intro+dt*0.9);const e=1-Math.pow(1-intro,3);root.scale.setScalar(0.7+0.3*e);root.rotation.y=(1-e)*-1.2;}
  if(st.tab==="bci"&&st.dev){const m=markers.find(m=>m.userData.dev===st.dev);if(m)m.traverse(o=>{if(o.material&&o.material.emissive)o.material.emissive.setRGB(0.25+0.25*Math.sin(now/200),0.1,0.15)})}
  markers.forEach(m=>{if(m.userData.dev!==st.dev||st.tab!=="bci")m.traverse(o=>{if(o.material&&o.material.emissive&&m.userData.dev!=="dbs")o.material.emissive.setRGB(0,0,0)})});
