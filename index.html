@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Moving Brain: BCI and AI Explorer</title>
+<meta name="description" content="An interactive 3D brain that shows how brain-computer interfaces and AI help people with paralysis and limb loss.">
+<meta name="theme-color" content="#22080f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+ <div class="stage" id="stage">
+  <div class="loading" id="loading">Loading the 3D brain…</div>
+  <div class="hint ov" id="hint">Drag to turn · scroll or pinch to zoom · click a region</div>
+  <div class="ov toggles">
+   <label title="Show region names"><input type="checkbox" id="tLabels"> Labels</label>
+   <label title="See-through cortex to reveal deep structures"><input type="checkbox" id="tXray"> See inside</label>
+  </div>
+  <div class="ov views" id="views">
+   <button data-v="left">Left side</button><button data-v="right">Right side</button><button data-v="top">Top</button><button data-v="front">Front</button><button data-v="back">Back</button><button data-v="reset">Reset</button>
+  </div>
+  <div class="tip" id="tip"></div>
+  <div id="labels"></div>
+ </div>
+ <aside class="panel">
+  <div class="head">
+   <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d1a2e"/><stop offset="1" stop-color="#c9a46a"/></linearGradient></defs><path fill="url(#lg)" d="M11 4c-3 0-5 2-5.5 4.5C3 9.5 2 12 3 14.5 1.5 16.5 2 20 4.5 21c0 3 2.5 5.5 5.5 5.5 1.5 1.5 4 1.5 5-.5V5.5C14 4.5 12.5 4 11 4zm10 0c3 0 5 2 5.5 4.5C29 9.5 30 12 29 14.5c1.5 2 1 5.5-1.5 6.5 0 3-2.5 5.5-5.5 5.5-1.5 1.5-4 1.5-5-.5V5.5C18 4.5 19.5 4 21 4z"/></svg>The moving brain</h1>
+   <p>Turn the brain, click a region, and see which parts control movement and how brain–computer interfaces (BCIs) help people with paralysis.</p>
+  </div>
+  <div class="tabs" role="tablist">
+   <button role="tab" id="tab-explore" aria-selected="true" data-t="explore">Explore</button>
+   <button role="tab" id="tab-bci" aria-selected="false" data-t="bci">BCI map</button>
+   <button role="tab" id="tab-demo" aria-selected="false" data-t="demo">Decoder</button>
+   <button role="tab" id="tab-ai" aria-selected="false" data-t="ai">AI + hand</button>
+   <button role="tab" id="tab-learn" aria-selected="false" data-t="learn">Learn</button>
+  </div>
+
+  <section class="view on" id="v-explore" role="tabpanel" aria-labelledby="tab-explore">
+   <div class="chips" id="chips"></div>
+   <div class="card" id="rcard"><p class="empty">Click any coloured region on the brain, or pick one above. Deep structures like the basal ganglia appear when you turn on <b>See inside</b>.</p></div>
+  </section>
+
+  <section class="view" id="v-bci" role="tabpanel" aria-labelledby="tab-bci">
+   <p style="margin-top:0">The brain is now coloured by how it is used in neural interfaces. The small markers show where real devices have been placed. Click one.</p>
+   <div class="legend" id="legend"></div>
+   <div class="dev" id="devs"></div>
+   <div class="card" id="dcard"><p class="empty">Pick a device to see where it goes, how it works and what it has achieved.</p></div>
+   <div class="card" style="margin-top:14px">
+    <h3>Where the AI comes in</h3>
+    <p>A BCI records electrical activity from neurons, then a <b>decoder</b> turns it into a command. Decoders are machine-learning models trained on each person's own brain data, usually while they watch or imagine movements. Earlier systems used statistical filters such as the Kalman filter; newer ones use neural networks, and speech BCIs add a language model (like a smarter autocorrect) to pick the most likely words.</p>
+    <p class="note">Reality check: almost all implanted BCIs are still experimental and have been tested in small clinical trials. They need brain surgery, carry risks like infection, and raise privacy questions about brain data.</p>
+   </div>
+  </section>
+
+  <section class="view" id="v-demo" role="tabpanel" aria-labelledby="tab-demo">
+   <div class="demo">
+    <p style="margin:0">You are the participant. Your simulated motor cortex has 32 recorded neurons. <b>Imagine</b> moving by dragging the cream pad (or using arrow keys / WASD). The decoder reads only the spikes and moves the robotic hand. Reach the glowing target.</p>
+    <canvas class="cv" id="work" height="240" aria-label="Robotic hand workspace"></canvas>
+    <div class="row">
+     <div class="pad" id="pad" role="slider" aria-label="Imagined movement direction" tabindex="0"><span id="knob"></span></div>
+     <div class="ctl">
+      <label>Signal quality <span class="note" id="qOut">Good</span><input type="range" id="q" min="0" max="100" value="80"></label>
+      <label class="chk"><input type="checkbox" id="filt" checked> Smoothing filter (like a Kalman filter)</label>
+      <label class="chk"><input type="checkbox" id="touch" checked> Touch feedback to sensory cortex</label>
+     </div>
+    </div>
+    <div class="stats">
+     <div><b id="sHits">0</b>targets reached</div>
+     <div><b id="sTime">–</b>avg seconds</div>
+     <div><b id="sErr">–</b>direction error</div>
+    </div>
+    <div>
+     <h3 style="margin-bottom:6px">Spikes from the array</h3>
+     <canvas class="cv" id="raster" height="128" aria-label="Spike raster of 32 neurons"></canvas>
+     <p class="note" style="margin:6px 0 0">Each row is one neuron; each tick is a spike. Colour shows the direction that neuron likes best. Neurons fire faster when you imagine moving toward their favourite direction, a pattern discovered in motor cortex in the 1980s (Georgopoulos et al.).</p>
+    </div>
+    <div class="card">
+     <h3>What is happening</h3>
+     <ol class="steps">
+      <li><b>Record:</b> a Utah array in the hand area of motor cortex picks up spikes (watch the red glow on the brain).</li>
+      <li><b>Decode:</b> each neuron "votes" for its favourite direction, weighted by how fast it fires. Adding the votes gives a movement direction (the population vector).</li>
+      <li><b>Move:</b> the robotic hand follows the decoded direction. Lower the signal quality or switch off smoothing to see why good decoders matter.</li>
+      <li><b>Feel:</b> with touch feedback on, contact with the target triggers stimulation in somatosensory cortex (gold glow), the approach used by Flesher et al. (2021).</li>
+     </ol>
+     <p class="note">This is a teaching simulation with made-up neurons, not real patient data. Real systems record from about 100 to 1,000+ channels and are calibrated for each person.</p>
+    </div>
+   </div>
+  </section>
+
+  <section class="view" id="v-ai" role="tabpanel" aria-labelledby="tab-ai">
+   <div class="demo">
+    <p style="margin:0">How does AI turn brain signals into a <b>command</b> for a prosthetic hand? Here you play both the person and the scientist. First <b>train</b> the AI with practice examples, then <b>think</b> a movement and see what it decides.</p>
+    <ol class="pipe" aria-label="Steps from brain signal to hand movement">
+     <li><b>1</b>Record</li><li><b>2</b>Clean</li><li><b>3</b>Find patterns</li><li><b>4</b>AI decides</li><li><b>5</b>Hand moves</li>
+    </ol>
+    <fieldset class="seg" id="method"><legend>How are signals recorded?</legend>
+     <label><input type="radio" name="method" value="eeg" checked> EEG cap (outside the skull)</label>
+     <label><input type="radio" name="method" value="implant"> Implanted electrodes</label>
+    </fieldset>
+    <div>
+     <h3 style="margin-bottom:6px">Live signals <span class="note" id="sigLbl">(4 of 8 EEG channels)</span></h3>
+     <canvas class="cv" id="sig" height="150" aria-label="Simulated brain signals"></canvas>
+    </div>
+    <div class="row" style="align-items:stretch">
+     <button class="btn grad" id="train">Train the AI (40 practice tries)</button>
+     <p class="note" id="trainNote" style="margin:0;flex:1 1 160px">Not trained yet. Without examples, the AI can only guess.</p>
+    </div>
+    <div>
+     <h3 style="margin-bottom:6px">Think a movement</h3>
+     <div class="think" id="think"></div>
+     <p class="note" style="margin:6px 0 0">Tip: keys 1 to 4 work too.</p>
+    </div>
+    <div class="aiout">
+     <canvas class="cv" id="hand" height="200" aria-label="Virtual prosthetic hand"></canvas>
+     <div>
+      <h3 style="margin-bottom:6px">What the AI thinks</h3>
+      <div class="probs" id="probs"></div>
+      <p class="note" id="aiSay" style="margin:8px 0 0">Pick a movement to begin.</p>
+     </div>
+    </div>
+    <div class="stats">
+     <div><b id="aTries">0</b>tries</div>
+     <div><b id="aAcc">–</b>correct</div>
+     <div><b id="aMode">EEG</b>recording</div>
+    </div>
+    <div class="card">
+     <h3>What is happening</h3>
+     <ol class="steps">
+      <li><b>Record:</b> sensors pick up electrical activity while the person imagines or tries a movement.</li>
+      <li><b>Clean:</b> filters remove noise from blinking, muscles and power lines.</li>
+      <li><b>Find patterns:</b> the computer measures features, such as how strong the signal is on each channel. Each movement makes its own pattern.</li>
+      <li><b>AI decides:</b> during training, the AI saw labelled examples ("this pattern was <i>grip</i>"). Now it compares each new pattern to what it learned and picks the closest match. This is called <b>classification</b>, a basic kind of machine learning.</li>
+      <li><b>Hand moves:</b> the chosen command is sent to the motors of the prosthetic hand.</li>
+     </ol>
+     <p class="note">Try the EEG cap, then implanted electrodes. The implant's clearer signals make the AI right far more often. This is a teaching simulation with made-up signals, not real patient data. Real decoders use many more channels and more advanced models.</p>
+    </div>
+    <div class="card">
+     <h3>EEG cap or implant?</h3>
+     <div class="cmp" role="table" aria-label="EEG compared with implanted electrodes">
+      <div role="row" class="hd"><span role="columnheader"></span><span role="columnheader">EEG (non-invasive)</span><span role="columnheader">Implanted electrodes</span></div>
+      <div role="row"><b role="rowheader">Where</b><span role="cell">Electrodes on the scalp, in a cap</span><span role="cell">On or inside the brain, placed by surgery</span></div>
+      <div role="row"><b role="rowheader">Signal</b><span role="cell">Weak and blurred, because the skull and scalp smear it</span><span role="cell">Strong and detailed; arrays can record single neurons</span></div>
+      <div role="row"><b role="rowheader">Risk</b><span role="cell">Very low, nothing goes inside the body</span><span role="cell">Surgery risks such as infection</span></div>
+      <div role="row"><b role="rowheader">Control</b><span role="cell">A few simple commands, often slower</span><span role="cell">Smooth, fast control of arms, cursors and even speech</span></div>
+      <div role="row"><b role="rowheader">Cost</b><span role="cell">Lower, though systems still need setup and support</span><span role="cell">High: surgery plus ongoing technical support</span></div>
+     </div>
+     <p class="note">In between are ECoG grids that lie on the brain's surface, and the Stentrode, which records from inside a blood vessel (see the BCI map).</p>
+     <div class="srcs" data-src="shih,hoch,oxley"></div>
+    </div>
+    <div class="card">
+     <h3>Prosthetics for people with limb loss</h3>
+     <p>After an amputation, the brain still sends movement commands, and the nerves that once reached the hand still carry them. That gives engineers several places to listen:</p>
+     <ul class="steps">
+      <li><b>Muscle signals (myoelectric arms):</b> sensors on the skin of the remaining limb read tiny electrical signals from muscles (EMG). Most powered prosthetic arms today work this way.</li>
+      <li><b>Rewired nerves (TMR):</b> in targeted muscle reinnervation, surgeons move arm nerves to other muscles. A pattern-recognition AI then learns which muscle patterns mean which movement. In a 2009 study, five people with amputations at or above the elbow used this to control a virtual arm.</li>
+      <li><b>Implants in the arm:</b> in a 2020 study, people with above-elbow amputations had a prosthesis attached directly to the bone, with electrodes on their nerves and muscles. Sensors in the thumb sent signals back to a nerve, so they could feel pressure. Some used it in daily life for up to seven years.</li>
+      <li><b>Brain implants:</b> BCIs are mostly tested for paralysis, when the path from brain to limb is broken. For limb loss, muscle and nerve signals are usually easier and safer to reach, but they use the same idea: record, decode with AI, move.</li>
+     </ul>
+     <p class="fact">About 1.6 million people in the United States were living with limb loss in 2005, and that number was projected to more than double by 2050.</p>
+     <div class="srcs" data-src="kuiken,ortiz,ziegler"></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="view" id="v-learn" role="tabpanel" aria-labelledby="tab-learn">
+   <nav class="jump" aria-label="Sections on this tab"><a href="#l-apps">Uses</a><a href="#l-good">Benefits</a><a href="#l-limits">Limitations</a><a href="#l-future">Future</a><a href="#l-words">Key words</a></nav>
+   <div class="card" id="l-apps">
+    <h2><i style="background:#7d1a2e"></i>Medical uses</h2>
+    <ul class="steps">
+     <li><b>Paralysis</b> from spinal cord injury, stroke or ALS: people have moved robotic arms, typed by imagining handwriting and spoken through a computer voice.</li>
+     <li><b>Limb loss:</b> AI-powered prosthetic arms read muscle and nerve signals to open, close and rotate the hand.</li>
+     <li><b>Walking again:</b> a brain–spine interface helped a man with a spinal cord injury stand and walk more naturally.</li>
+     <li><b>Feeling touch:</b> stimulating the touch area of the brain let a participant feel what a robotic hand was holding.</li>
+     <li><b>Movement disorders:</b> deep brain stimulation, an approved treatment, reduces tremor and stiffness in Parkinson's disease.</li>
+    </ul>
+    <div class="srcs" data-src="hoch,will21,card,kuiken,lorach,flesh,pd"></div>
+   </div>
+   <div class="card" id="l-good">
+    <h2><i style="background:#9b2a40"></i>Benefits</h2>
+    <ul class="steps">
+     <li><b>Independence:</b> eating, drinking, writing or using a phone without help from another person.</li>
+     <li><b>Communication:</b> people who lost the ability to speak have talked again, in one case with about 97% of words correct.</li>
+     <li><b>A more natural body:</b> sensory feedback lets users feel how hard they grip, which makes control faster and more confident.</li>
+     <li><b>Learning about the brain:</b> every study teaches scientists more about how movement is planned and controlled.</li>
+    </ul>
+    <div class="srcs" data-src="card,flesh,ortiz"></div>
+   </div>
+   <div class="card" id="l-limits">
+    <h2><i style="background:#c9a46a"></i>Limitations and challenges</h2>
+    <div class="tags">
+     <div class="tag"><b>Accuracy</b><span style="grid-column:1/-1">Decoders still make mistakes, especially with EEG, whose signals are weakened by the skull. Many results come from only one or a few people.</span></div>
+     <div class="tag"><b>Speed</b><span style="grid-column:1/-1">A 2023 speech BCI reached 62 words per minute, a record at the time but still well below the roughly 160 words per minute of normal conversation.</span></div>
+     <div class="tag"><b>Reliability</b><span style="grid-column:1/-1">Brain signals change from day to day, so decoders often need recalibrating. How well implanted electrodes keep working over many years is still being studied.</span></div>
+     <div class="tag"><b>Accessibility</b><span style="grid-column:1/-1">Implanted BCIs need brain surgery, cost a lot to install and support, and are mostly available only in clinical trials at a few hospitals.</span></div>
+     <div class="tag"><b>Privacy and ethics</b><span style="grid-column:1/-1">Brain data is very personal. Experts call for protecting neural data, clear consent, protecting a person's sense of identity and control, and fair access.</span></div>
+    </div>
+    <div class="srcs" data-src="shih,will23,yuste"></div>
+   </div>
+   <div class="card" id="l-future">
+    <h2><i style="background:#c9566b"></i>What comes next</h2>
+    <ul class="steps">
+     <li><b>Faster setup:</b> AI decoders that calibrate in minutes and keep learning as the person uses them.</li>
+     <li><b>Two-way devices:</b> prosthetics that both move and send touch back to the user.</li>
+     <li><b>Less surgery:</b> devices placed through blood vessels, and better non-invasive sensors.</li>
+     <li><b>Fully wireless implants</b> that people can use at home every day, not only in the lab.</li>
+    </ul>
+    <p class="note">This field changes quickly. Content last reviewed December 2026.</p>
+    <div class="srcs" data-src="card,flesh,ortiz,oxley"></div>
+   </div>
+   <div class="card" id="l-words">
+    <h2><i style="background:#4f0d1d"></i>Key words</h2>
+    <dl class="gloss">
+     <dt>Neuron</dt><dd>A brain cell that sends electrical and chemical signals.</dd>
+     <dt>Spike</dt><dd>A brief electrical pulse fired by a neuron (also called an action potential).</dd>
+     <dt>BCI</dt><dd>Brain–computer interface: a system that records brain activity and turns it into commands for a device.</dd>
+     <dt>EEG</dt><dd>Electroencephalography: recording brain waves with electrodes on the scalp.</dd>
+     <dt>EMG</dt><dd>Electromyography: recording the electrical activity of muscles.</dd>
+     <dt>Decoder</dt><dd>The program, often a machine-learning model, that translates brain signals into commands.</dd>
+     <dt>Calibration</dt><dd>Training the decoder on a person's own signals before use.</dd>
+     <dt>Classification</dt><dd>When an AI sorts an input into one of several groups, such as "grip" or "open".</dd>
+     <dt>Prosthesis</dt><dd>An artificial body part, such as a robotic hand.</dd>
+    </dl>
+   </div>
+  </section>
+
+  <div class="foot">
+   Simplified, not-to-scale model; region borders are approximate. The brain's left hemisphere is on your right when you face it.
+   <details><summary>All sources</summary><ol class="src" id="allsrc" style="padding-left:18px"></ol></details>
+  </div>
+ </aside>
+</div>
+
+<script src="js/vendor/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
