@@ -59,7 +59,7 @@ In `js/data.js`:
 
 ## Colour palette
 
-Cream and burgundy: a cream page (`#faf6ee`) with burgundy accents (`#7d1a2e`) and a touch of champagne gold (`#c9a46a`), on a deep burgundy 3D stage. All text uses Times New Roman (with Tinos, a matching free font, for phones that lack it). Each brain region keeps its own distinct colour so they are easy to tell apart, and pill text switches between dark and light automatically for contrast.
+Cream and burgundy: a cream page (`#faf6ee`) with burgundy accents (`#7d1a2e`) and a touch of champagne gold (`#c9a46a`), on a deep burgundy 3D stage. All text uses Times New Roman (with Tinos, a matching free font, for phones that lack it). The 3D brain uses shades of burgundy, from deep wine to pale blush, with neighbouring regions given contrasting shades so they are easy to tell apart, and pill text switches between dark and light automatically for contrast.
 
 ## Accuracy notes
 

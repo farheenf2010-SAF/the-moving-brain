@@ -38,17 +38,9 @@ function classify(x,y,z){
  return"prefrontal";
 }
 /* cortex */
-const cg=new THREE.SphereGeometry(1,320,240);
+const cg=new THREE.SphereGeometry(1,220,160);
 const cp=cg.attributes.position,NV=cp.count;
 const vreg=new Uint8Array(NV);
-/* seeded 3D gradient noise for cortical folds */
-const PN=(()=>{const P=new Uint8Array(512);let sd=1337;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;const q=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.floor(r()*(i+1));[q[i],q[j]]=[q[j],q[i]]}for(let i=0;i<512;i++)P[i]=q[i&255];
- const fd=t=>t*t*t*(t*(t*6-15)+10),lp=(a,b,t)=>a+t*(b-a),gr=(h,x,y,z)=>{h&=15;const u=h<8?x:y,v=h<4?y:h===12||h===14?x:z;return((h&1)?-u:u)+((h&2)?-v:v)};
- return(x,y,z)=>{const X=Math.floor(x)&255,Y=Math.floor(y)&255,Z=Math.floor(z)&255;x-=Math.floor(x);y-=Math.floor(y);z-=Math.floor(z);const u=fd(x),v=fd(y),w=fd(z);
-  const A=P[X]+Y,AA=P[A]+Z,AB=P[A+1]+Z,B=P[X+1]+Y,BA=P[B]+Z,BB=P[B+1]+Z;
-  return lp(lp(lp(gr(P[AA],x,y,z),gr(P[BA],x-1,y,z),u),lp(gr(P[AB],x,y-1,z),gr(P[BB],x-1,y-1,z),u),v),lp(lp(gr(P[AA+1],x,y,z-1),gr(P[BA+1],x-1,y,z-1),u),lp(gr(P[AB+1],x,y-1,z-1),gr(P[BB+1],x-1,y-1,z-1),u),v),w)}})();
-const vao=new Float32Array(NV).fill(1);
-
 for(let i=0;i<NV;i++){
  const dx=cp.getX(i),dy=cp.getY(i),dz=cp.getZ(i);
  let x=dx*0.74,y=dy*0.64,z=dz*0.98;
@@ -57,22 +49,19 @@ for(let i=0;i<NV;i++){
  const side=Math.min(1,Math.abs(x)/0.6),tz=Math.exp(-(((z-0.08)/0.4)**2));
  if(y<0.1)y-=0.24*side*side*tz*Math.min(1,(0.1-y)/0.3);
  const reg=classify(x,y,z);vreg[i]=RI[reg];
- // folds: meandering gyri separated by narrow sulci (domain-warped noise), plus fine texture
- const wx=PN(x*2.1+5,y*2.1,z*2.1)*0.55,wy=PN(x*2.1,y*2.1+9,z*2.1)*0.55,wz=PN(x*2.1,y*2.1,z*2.1+13)*0.55;
- const n1=PN((x+wx)*4.1,(y+wy)*4.1,(z+wz)*4.1),n2=PN(x*11+3,y*11,z*11+7);
- const sul=Math.exp(-((n1/0.11)**2)),sul2=Math.exp(-((n2/0.09)**2));
- let disp=-0.032*sul-0.005*sul2+0.011*(1-sul)*Math.min(1,Math.abs(n1)*3)+0.0012*PN(x*26,y*26,z*26);
- vao[i]=1-0.4*sul-0.08*sul2;
+ // folds
+ const f=Math.sin(x*14+Math.sin(z*9)*1.7)*Math.sin(z*12+Math.sin(y*8)*1.6)+0.7*Math.sin(y*16+Math.sin(x*7)*2.1);
+ let disp=0.016*(Math.abs(f)-0.55);
  const d=z-csz(y),ax=Math.abs(x);
- if(y>lfy(z)-0.02){const e=Math.exp(-((d/0.022)**2));disp-=0.05*e;vao[i]*=1-0.45*e;}
- if(ax>0.3&&z<0.6&&z>-0.62){const e=Math.exp(-(((y-lfy(z))/0.028)**2));disp-=0.055*e;vao[i]*=1-0.5*e;}
+ if(y>lfy(z)-0.02)disp-=0.045*Math.exp(-((d/0.02)**2));
+ if(ax>0.3&&z<0.6&&z>-0.62)disp-=0.05*Math.exp(-(((y-lfy(z))/0.025)**2));
  const g=Math.exp(-((x/0.045)**2))*ss(-0.15,0.25,y);
  const len=Math.hypot(x,y,z),k=(len+disp)/len*(1-0.07*g);
  cp.setXYZ(i,x*k,y*k,z*k);
 }
 cg.computeVertexNormals();
 const ccol=new Float32Array(NV*3);cg.setAttribute("color",new THREE.BufferAttribute(ccol,3));
-const cmat=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:0.55,metalness:0,clearcoat:0.3,clearcoatRoughness:0.4});
+const cmat=new THREE.MeshPhysicalMaterial({vertexColors:true,color:0xc9bcbc,roughness:0.5,metalness:0,clearcoat:0.35,clearcoatRoughness:0.45});
 const cortex=new THREE.Mesh(cg,cmat);root.add(cortex);
 /* floor glow + drifting particles */
 /* pink rim light from behind */
@@ -93,10 +82,10 @@ function addMesh(geo,reg,pos,scale,rot){
  m.userData.reg=RI[reg];root.add(m);meshes.push(m);return m;
 }
 // cerebellum with folia
-const cbg=new THREE.SphereGeometry(1,180,120);{
+const cbg=new THREE.SphereGeometry(1,120,80);{
  const p=cbg.attributes.position;
  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-  const k=1+0.03*Math.sin(y*34+z*6+0.6*Math.sin(x*9))+0.008*Math.sin(y*90+x*4)-0.12*Math.exp(-((x/0.1)**2))*Math.max(0,-z+0.2);
+  const k=1+0.035*Math.sin(y*26+z*6)-0.12*Math.exp(-((x/0.1)**2))*Math.max(0,-z+0.2);
   p.setXYZ(i,x*k,y*k,z*k);}
  cbg.computeVertexNormals();}
 const cereb=addMesh(cbg,"cerebellum",[0,-0.36,-0.56],[0.5,0.23,0.32],[0.25,0,0]);
@@ -168,7 +157,7 @@ addMarker("spine",[disc(surf("motor",[0.3,0.56,-0.02])),disc(surf("motor",[-0.3,
 
 /* ---------- state & painting ---------- */
 const st={tab:"explore",sel:-1,hover:-1,dev:null,xray:false,labels:false,act:0,touch:0};
-const tissue=new THREE.Color("#e9b9ac"),tmp=new THREE.Color(),cols=R.map(r=>new THREE.Color(r.color)),bciCols=BCI.map(b=>new THREE.Color(b[1]));
+const tissue=new THREE.Color("#e2bcb8"),tmp=new THREE.Color(),cols=R.map(r=>new THREE.Color(r.color)),bciCols=BCI.map(b=>new THREE.Color(b[1]));
 const grey=new THREE.Color("#4a3038"),hot=new THREE.Color("#d63a55"),cool=new THREE.Color("#d9a441");
 function regColor(ri,out){
  if(st.tab==="bci"){out.copy(tissue).lerp(bciCols[R[ri].b],0.82);
@@ -177,16 +166,16 @@ function regColor(ri,out){
  if(st.tab==="demo"||st.tab==="ai"){out.copy(grey);
   if(R[ri].id==="motor")out.lerp(hot,0.25+0.75*st.act);
   if(R[ri].id==="somato"&&st.tab==="demo")out.lerp(cool,0.15+0.85*st.touch);return out}
- if(st.sel<0||st.tab==="learn")out.copy(tissue).lerp(cols[ri],0.6);
+ if(st.sel<0||st.tab==="learn")out.copy(tissue).lerp(cols[ri],0.88);
  else if(ri===st.sel)out.copy(cols[ri]);
- else out.copy(tissue).lerp(cols[ri],0.15).multiplyScalar(0.55);
+ else out.copy(tissue).lerp(cols[ri],0.5).multiplyScalar(0.55);
  if(ri===st.hover)out.lerp(new THREE.Color(1,1,1),0.3);
  return out;
 }
 function paint(){
  const pulse=st.tab==="explore"&&st.sel>=0?0.88+0.12*Math.sin(performance.now()/260):1;
  const rc=R.map((r,i)=>{const c=regColor(i,new THREE.Color());if(i===st.sel&&st.tab==="explore")c.multiplyScalar(pulse);return c.convertSRGBToLinear()});
- for(let i=0;i<NV;i++){const c=rc[vreg[i]],a=vao[i];ccol[i*3]=c.r*a;ccol[i*3+1]=c.g*a;ccol[i*3+2]=c.b*a}
+ for(let i=0;i<NV;i++){const c=rc[vreg[i]];ccol[i*3]=c.r;ccol[i*3+1]=c.g;ccol[i*3+2]=c.b}
  cg.attributes.color.needsUpdate=true;
  for(const m of meshes){m.material.color.copy(rc[m.userData.reg]);m.material.emissive.setRGB(0,0,0);
   if(st.tab==="explore"&&m.userData.reg===st.sel)m.material.emissive.copy(cols[st.sel]).multiplyScalar(0.3*pulse);}
