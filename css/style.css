@@ -14,17 +14,25 @@ h2{font-size:24px;font-weight:600}
 h3{font-size:18px;font-weight:600}
 a{color:inherit}
 button{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);height:100vh}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,42%);min-height:0}
+.app.wide .main{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.top{display:flex;align-items:center;gap:24px;padding:14px 26px 0;background:var(--bg);border-bottom:1px solid var(--line);position:relative;flex-wrap:wrap}
+.top:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.brand{flex:1 1 320px;padding:6px 0 14px}
+.brand p{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:60ch}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;align-self:flex-end}
+.tabs button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:10px 14px 14px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;text-align:left;flex:none;white-space:nowrap}
+.tabs .tn{font-size:13px;font-weight:600;color:var(--acc2);font-variant-numeric:tabular-nums}
+.tabs .tl{display:grid;line-height:1.2}
+.tabs .tl b{font-size:17px;font-weight:600}
+.tabs .tl small{font-size:13px;color:var(--mute)}
+.tabs button:hover{color:var(--ink);background:var(--soft)}
+.tabs button[aria-selected=true]{color:var(--acct);border-bottom-color:var(--acc)}
 .stage{position:relative;background:radial-gradient(70% 60% at 50% 40%,rgba(201,164,106,.10),transparent 70%),radial-gradient(120% 90% at 50% 40%,#4a1322 0%,#24090f 58%,#100406 100%);overflow:hidden;touch-action:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
-.panel{overflow-y:auto;border-left:1px solid var(--line);display:flex;flex-direction:column}
-.head{padding:22px 22px 14px;position:relative}.head:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}.head:after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:1px;background:linear-gradient(90deg,var(--acc2),transparent)}
-.head h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.tabs{flex:none;display:flex;gap:4px;padding:0 16px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
-.tabs button{border:0;background:none;padding:12px 7px;white-space:nowrap;flex:none;min-height:44px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;font-weight:700}
-.tabs button[aria-selected=true]{color:var(--ink);border-image:var(--grad) 1}
-.view{padding:18px 22px 26px;display:none}
+.panel{overflow-y:auto;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.view{padding:22px 26px 26px;display:none}
 .view.on{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
 .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer;font-size:14px}
@@ -86,6 +94,12 @@ button{font:inherit;color:inherit}
 .foot summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px}
 @media(max-width:860px){
  .app{display:block;height:auto}
+ .main{display:block}
+ .top{padding:12px 16px 0;gap:4px}
+ .brand{padding-bottom:6px}
+ .tabs{width:100%;position:sticky;top:0}
+ .tabs button{padding:8px 10px 12px}
+ .tabs .tl small{display:none}
  .stage{height:58vh;min-height:340px}
  .panel{border-left:0;overflow:visible}
  .hint{display:none}
@@ -129,3 +143,5 @@ button{font:inherit;color:inherit}
 .gloss dd{margin:0}
 .src a{color:var(--ink)}
 @media(max-width:480px){.aiout{grid-template-columns:1fr}.think{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp>div{grid-template-columns:1fr 1fr}.cmp>div>:first-child{grid-column:1/-1}}
+.app.wide .hint{display:none}
+#v-learn{max-width:860px}

@@ -279,7 +279,7 @@ function setTab(t){st.tab=t;document.querySelectorAll(".tabs button").forEach(b=
  if(t==="ai"){setXray(false);faceDir(new THREE.Vector3(1,0.75,0.05),4.2);sizeAI();}
  if(t==="learn")cam.auto=true;
  if(t==="bci"&&!st.dev)faceDir(new THREE.Vector3(0.9,0.6,0.2),4.8);
- {const pn=document.querySelector(".panel"),hd=document.querySelector(".head");if(pn.scrollTop>hd.offsetHeight)pn.scrollTop=hd.offsetHeight;}
+ document.querySelector(".panel").scrollTop=0;document.querySelector(".app").classList.toggle("wide",t==="learn");
  $("tip").style.display="none";st.hover=-1;paint();}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.t)});
 document.querySelector(".tabs").addEventListener("keydown",e=>{if(st.tab==="demo"||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;const o=["explore","bci","demo","ai","learn"];let i=o.indexOf(st.tab)+(e.key==="ArrowRight"?1:-1);i=(i+5)%5;setTab(o[i]);$("tab-"+o[i]).focus()});
