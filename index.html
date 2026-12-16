@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <div class="app">
  <header class="top">
   <div class="brand">
    <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d1a2e"/><stop offset="1" stop-color="#c9a46a"/></linearGradient></defs><path fill="url(#lg)" d="M11 4c-3 0-5 2-5.5 4.5C3 9.5 2 12 3 14.5 1.5 16.5 2 20 4.5 21c0 3 2.5 5.5 5.5 5.5 1.5 1.5 4 1.5 5-.5V5.5C14 4.5 12.5 4 11 4zm10 0c3 0 5 2 5.5 4.5C29 9.5 30 12 29 14.5c1.5 2 1 5.5-1.5 6.5 0 3-2.5 5.5-5.5 5.5-1.5 1.5-4 1.5-5-.5V5.5C18 4.5 19.5 4 21 4z"/></svg>The moving brain</h1>
-   <p>Turn the brain, click a region, and see which parts control movement and how brain–computer interfaces (BCIs) help people with paralysis.</p>
+   <p>Spin the brain, click a part, and learn which areas control movement and how brain–computer interfaces (BCIs) help people who are paralyzed or have lost a limb.</p>
   </div>
   <nav class="tabs" role="tablist" aria-label="Sections">
    <button role="tab" id="tab-explore" aria-selected="true" data-t="explore"><span class="tn">01</span><span class="tl"><b>Explore</b><small>Brain regions</small></span></button>
@@ -44,52 +44,52 @@
 
   <section class="view on" id="v-explore" role="tabpanel" aria-labelledby="tab-explore">
    <div class="chips" id="chips"></div>
-   <div class="card" id="rcard"><p class="empty">Click any coloured region on the brain, or pick one above. Deep structures like the basal ganglia appear when you turn on <b>See inside</b>.</p></div>
+   <div class="card" id="rcard"><p class="empty">Click any colored part of the brain, or pick one above. Deep structures like the basal ganglia appear when you turn on <b>See inside</b>.</p></div>
   </section>
 
   <section class="view" id="v-bci" role="tabpanel" aria-labelledby="tab-bci">
-   <p style="margin-top:0">The brain is now coloured by how it is used in neural interfaces. The small markers show where real devices have been placed. Click one.</p>
+   <p style="margin-top:0">The brain is now colored by how each area is used in brain–computer interfaces (BCIs), which are devices that connect the brain to a computer. The small markers show where real devices have been placed. Click one to learn about it.</p>
    <div class="legend" id="legend"></div>
    <div class="dev" id="devs"></div>
    <div class="card" id="dcard"><p class="empty">Pick a device to see where it goes, how it works and what it has achieved.</p></div>
    <div class="card" style="margin-top:14px">
     <h3>Where the AI comes in</h3>
-    <p>A BCI records electrical activity from neurons, then a <b>decoder</b> turns it into a command. Decoders are machine-learning models trained on each person's own brain data, usually while they watch or imagine movements. Earlier systems used statistical filters such as the Kalman filter; newer ones use neural networks, and speech BCIs add a language model (like a smarter autocorrect) to pick the most likely words.</p>
-    <p class="note">Reality check: almost all implanted BCIs are still experimental and have been tested in small clinical trials. They need brain surgery, carry risks like infection, and raise privacy questions about brain data.</p>
+    <p>A BCI picks up the tiny electrical signals that brain cells (neurons) make. Then a computer program called a <b>decoder</b> turns those signals into a command, like "move the arm left". The decoder is a kind of AI that learns from each person's own brain signals, usually while they watch or imagine movements. Older decoders used simpler math; newer ones use neural networks, a type of AI loosely inspired by the brain. Speech BCIs also use a language model (like a smart autocorrect) to pick the most likely words.</p>
+    <p class="note">Reality check: almost all implanted BCIs are still experimental and have only been tested on small groups of volunteers. They need brain surgery, carry risks like infection, and raise privacy questions about who can see your brain data.</p>
    </div>
   </section>
 
   <section class="view" id="v-demo" role="tabpanel" aria-labelledby="tab-demo">
    <div class="demo">
-    <p style="margin:0">You are the participant. Your simulated motor cortex has 32 recorded neurons. <b>Imagine</b> moving by dragging the cream pad (or using arrow keys / WASD). The decoder reads only the spikes and moves the robotic hand. Reach the glowing target.</p>
+    <p style="margin:0">You are the volunteer with a brain implant. A sensor in your brain's movement area (motor cortex) is listening to 32 neurons. <b>Imagine</b> moving by dragging the cream pad (or use the arrow keys or WASD). The computer only sees your neurons' signals, and uses them to move the robotic hand. Try to reach the glowing target.</p>
     <canvas class="cv" id="work" height="240" aria-label="Robotic hand workspace"></canvas>
     <div class="row">
      <div class="pad" id="pad" role="slider" aria-label="Imagined movement direction" tabindex="0"><span id="knob"></span></div>
      <div class="ctl">
       <label>Signal quality <span class="note" id="qOut">Good</span><input type="range" id="q" min="0" max="100" value="80"></label>
-      <label class="chk"><input type="checkbox" id="filt" checked> Smoothing filter (like a Kalman filter)</label>
-      <label class="chk"><input type="checkbox" id="touch" checked> Touch feedback to sensory cortex</label>
+      <label class="chk"><input type="checkbox" id="filt" checked> Smoothing filter (makes movement less jittery)</label>
+      <label class="chk"><input type="checkbox" id="touch" checked> Touch feedback (lets the brain "feel" the target)</label>
      </div>
     </div>
     <div class="stats">
      <div><b id="sHits">0</b>targets reached</div>
      <div><b id="sTime">–</b>avg seconds</div>
-     <div><b id="sErr">–</b>direction error</div>
+     <div><b id="sErr">–</b>how far off course</div>
     </div>
     <div>
-     <h3 style="margin-bottom:6px">Spikes from the array</h3>
+     <h3 style="margin-bottom:6px">Signals from the sensor</h3>
      <canvas class="cv" id="raster" height="128" aria-label="Spike raster of 32 neurons"></canvas>
-     <p class="note" style="margin:6px 0 0">Each row is one neuron; each tick is a spike. Colour shows the direction that neuron likes best. Neurons fire faster when you imagine moving toward their favourite direction, a pattern discovered in motor cortex in the 1980s (Georgopoulos et al.).</p>
+     <p class="note" style="margin:6px 0 0">Each row is one neuron, and each tick is one electrical pulse (a spike). The color shows which direction that neuron likes best. Neurons fire faster when you imagine moving toward their favorite direction. Scientists discovered this in the 1980s (Georgopoulos et al.).</p>
     </div>
     <div class="card">
      <h3>What is happening</h3>
      <ol class="steps">
-      <li><b>Record:</b> a Utah array in the hand area of motor cortex picks up spikes (watch the red glow on the brain).</li>
-      <li><b>Decode:</b> each neuron "votes" for its favourite direction, weighted by how fast it fires. Adding the votes gives a movement direction (the population vector).</li>
-      <li><b>Move:</b> the robotic hand follows the decoded direction. Lower the signal quality or switch off smoothing to see why good decoders matter.</li>
-      <li><b>Feel:</b> with touch feedback on, contact with the target triggers stimulation in somatosensory cortex (gold glow), the approach used by Flesher et al. (2021).</li>
+      <li><b>Record:</b> a tiny sensor chip (a Utah array) in the hand area of the movement strip picks up spikes from neurons. Watch the red glow on the brain.</li>
+      <li><b>Decode:</b> each neuron "votes" for its favorite direction. Neurons that fire faster get a louder vote. Adding up all the votes gives the direction to move.</li>
+      <li><b>Move:</b> the robotic hand goes in that direction. Lower the signal quality or turn off smoothing to see why a good decoder matters.</li>
+      <li><b>Feel:</b> with touch feedback on, touching the target sends small pulses to the brain's feeling area (gold glow), so the person can feel it. Scientists tested this in 2021 (Flesher et al.).</li>
      </ol>
-     <p class="note">This is a teaching simulation with made-up neurons, not real patient data. Real systems record from about 100 to 1,000+ channels and are calibrated for each person.</p>
+     <p class="note">This is a practice simulation with made-up neurons, not real patient data. Real systems listen to about 100 to more than 1,000 sensors and are trained for each person.</p>
     </div>
    </div>
   </section>
@@ -135,8 +135,8 @@
      <ol class="steps">
       <li><b>Record:</b> sensors pick up electrical activity while the person imagines or tries a movement.</li>
       <li><b>Clean:</b> filters remove noise from blinking, muscles and power lines.</li>
-      <li><b>Find patterns:</b> the computer measures features, such as how strong the signal is on each channel. Each movement makes its own pattern.</li>
-      <li><b>AI decides:</b> during training, the AI saw labelled examples ("this pattern was <i>grip</i>"). Now it compares each new pattern to what it learned and picks the closest match. This is called <b>classification</b>, a basic kind of machine learning.</li>
+      <li><b>Find patterns:</b> the computer measures simple things about the signals, such as how strong they are on each sensor. Each movement makes its own pattern.</li>
+      <li><b>AI decides:</b> during training, the AI saw labeled examples ("this pattern was <i>grip</i>"). Now it compares each new pattern to what it learned and picks the closest match. This is called <b>classification</b>, a basic kind of machine learning.</li>
       <li><b>Hand moves:</b> the chosen command is sent to the motors of the prosthetic hand.</li>
      </ol>
      <p class="note">Try the EEG cap, then implanted electrodes. The implant's clearer signals make the AI right far more often. This is a teaching simulation with made-up signals, not real patient data. Real decoders use many more channels and more advanced models.</p>
@@ -151,15 +151,15 @@
       <div role="row"><b role="rowheader">Control</b><span role="cell">A few simple commands, often slower</span><span role="cell">Smooth, fast control of arms, cursors and even speech</span></div>
       <div role="row"><b role="rowheader">Cost</b><span role="cell">Lower, though systems still need setup and support</span><span role="cell">High: surgery plus ongoing technical support</span></div>
      </div>
-     <p class="note">In between are ECoG grids that lie on the brain's surface, and the Stentrode, which records from inside a blood vessel (see the BCI map).</p>
+     <p class="note">There are also in-between options: sensor sheets that lie on top of the brain without going into it, and the Stentrode, which records from inside a blood vessel (see the BCI map).</p>
      <div class="srcs" data-src="shih,hoch,oxley"></div>
     </div>
     <div class="card">
      <h3>Prosthetics for people with limb loss</h3>
      <p>After an amputation, the brain still sends movement commands, and the nerves that once reached the hand still carry them. That gives engineers several places to listen:</p>
      <ul class="steps">
-      <li><b>Muscle signals (myoelectric arms):</b> sensors on the skin of the remaining limb read tiny electrical signals from muscles (EMG). Most powered prosthetic arms today work this way.</li>
-      <li><b>Rewired nerves (TMR):</b> in targeted muscle reinnervation, surgeons move arm nerves to other muscles. A pattern-recognition AI then learns which muscle patterns mean which movement. In a 2009 study, five people with amputations at or above the elbow used this to control a virtual arm.</li>
+      <li><b>Muscle signals (myoelectric arms):</b> sensors on the skin of the remaining limb read the tiny electrical signals muscles make when they tighten (called EMG). Most powered prosthetic arms today work this way.</li>
+      <li><b>Rewired nerves (TMR):</b> in a surgery called targeted muscle reinnervation, doctors reconnect the leftover arm nerves to other muscles, such as in the chest. When the person thinks "close hand", those muscles twitch, and an AI learns which twitch pattern means which movement. In a 2009 study, five people with amputations at or above the elbow used this to control a virtual arm.</li>
       <li><b>Implants in the arm:</b> in a 2020 study, people with above-elbow amputations had a prosthesis attached directly to the bone, with electrodes on their nerves and muscles. Sensors in the thumb sent signals back to a nerve, so they could feel pressure. Some used it in daily life for up to seven years.</li>
       <li><b>Brain implants:</b> BCIs are mostly tested for paralysis, when the path from brain to limb is broken. For limb loss, muscle and nerve signals are usually easier and safer to reach, but they use the same idea: record, decode with AI, move.</li>
      </ul>
@@ -174,7 +174,7 @@
    <div class="card" id="l-apps">
     <h2><i style="background:#7d1a2e"></i>Medical uses</h2>
     <ul class="steps">
-     <li><b>Paralysis</b> from spinal cord injury, stroke or ALS: people have moved robotic arms, typed by imagining handwriting and spoken through a computer voice.</li>
+     <li><b>Paralysis</b> from a spinal cord injury, a stroke, or ALS (a disease that slowly takes away the ability to move and speak): people have moved robotic arms, typed by imagining handwriting and spoken through a computer voice.</li>
      <li><b>Limb loss:</b> AI-powered prosthetic arms read muscle and nerve signals to open, close and rotate the hand.</li>
      <li><b>Walking again:</b> a brain–spine interface helped a man with a spinal cord injury stand and walk more naturally.</li>
      <li><b>Feeling touch:</b> stimulating the touch area of the brain let a participant feel what a robotic hand was holding.</li>
@@ -231,7 +231,7 @@
   </section>
 
   <div class="foot">
-   Simplified, not-to-scale model; region borders are approximate. The brain's left hemisphere is on your right when you face it.
+   This is a simplified model, not to scale, and the borders between areas are approximate. The brain's left hemisphere is on your right when you face it.
    <details><summary>All sources</summary><ol class="src" id="allsrc" style="padding-left:18px"></ol></details>
   </div>
  </aside>
@@ -240,7 +240,7 @@
 
 <script src="js/vendor/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
-<script src="js/data.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>

@@ -239,7 +239,7 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)s
 function selectRegion(i,fly){
  st.sel=i;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.i===i));
  const card=$("rcard");
- if(i<0){card.innerHTML=`<p class="empty">Click any coloured region on the brain, or pick one above. Deep structures like the basal ganglia appear when you turn on <b>See inside</b>.</p>`;paint();return}
+ if(i<0){card.innerHTML=`<p class="empty">Click any colored part of the brain, or pick one above. Deep structures like the basal ganglia appear when you turn on <b>See inside</b>.</p>`;paint();return}
  const r=R[i];
  if(r.deep&&!st.xray)setXray(true);
  card.classList.remove("in");void card.offsetWidth;card.classList.add("in");card.style.borderTop=`4px solid ${r.color}`;
