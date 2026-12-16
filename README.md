@@ -59,7 +59,7 @@ In `js/data.js`:
 
 ## Colour palette
 
-Navy and ivory: an ivory page (`#f8f5ee`) with navy headings and buttons (`#1f3a68`) and soft brass gold accents (`#b8975a`), on a deep navy 3D stage. All text uses Times New Roman (with Tinos, a matching free font, for phones that lack it). The 3D brain uses shades of navy, from deep navy to pale ice blue, with neighbouring regions given contrasting shades so they are easy to tell apart, and pill text switches between dark and light automatically for contrast.
+navy, teal and sky blue on beige: an ivory page (`#f8f5ee`) with navy headings and buttons (`#1f3a68`) and soft teal accents (`#b8975a`), on a deep navy 3D stage. All text uses Times New Roman (with Tinos, a matching free font, for phones that lack it). The 3D brain uses shades of navy, from deep navy to pale ice blue, with neighbouring regions given contrasting shades so they are easy to tell apart, and pill text switches between dark and light automatically for contrast.
 
 ## Accuracy notes
 
