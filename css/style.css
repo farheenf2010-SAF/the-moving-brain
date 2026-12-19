@@ -3,7 +3,7 @@
    PICTURE: the live 3D brain itself, filling the stage, with atlas colours per region and implant markers.
    COLOUR and TYPE: dark stage #0d1117, white/ink card, atlas hues per region; Archivo 800 titles, Atkinson Hyperlegible body.
    LAYOUT: stage left (or top on phones), card right with three tabs: Explore, BCI map, Try a decoder. */
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f5,#1c1b13);--ink:light-dark(#46403c,#fbf8f5);--mute:light-dark(#7a6d63,#c4b8ad);--line:light-dark(#dfd7d0,#3a3828);--soft:light-dark(#f3ece6,#26251a);--acc:light-dark(#945a59,#dda8aa);--acc2:#67734d;--acc3:light-dark(#945a59,#dda8aa);--acct:light-dark(#945a59,#ecc5c6);--grad:linear-gradient(90deg,#3a3922,#945a59 60%,#67734d);--stage:#26251a}
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f5,#1a1e12);--ink:light-dark(#46403c,#fbf8f5);--mute:light-dark(#7a6d63,#c4b8ad);--line:light-dark(#dfd7d0,#33452a);--soft:light-dark(#f3ece6,#243a16);--acc:light-dark(#c4485d,#f594a3);--acc2:#5b9a3a;--acc3:light-dark(#c4485d,#f594a3);--acct:light-dark(#c4485d,#fbb6c1);--grad:linear-gradient(90deg,#3f5e22,#c4485d 60%,#5b9a3a);--stage:#243a16}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -29,7 +29,7 @@ button{font:inherit;color:inherit}
 .tabs .tl small{font-size:13px;color:var(--mute)}
 .tabs button:hover{color:var(--ink);background:var(--soft)}
 .tabs button[aria-selected=true]{color:var(--acct);border-bottom-color:var(--acc)}
-.stage{position:relative;background:radial-gradient(70% 60% at 50% 40%,rgba(241,220,220,.10),transparent 70%),radial-gradient(120% 90% at 50% 40%,#5a5836 0%,#3a3922 58%,#16150c 100%);overflow:hidden;touch-action:none}
+.stage{position:relative;background:radial-gradient(70% 60% at 50% 40%,rgba(241,220,220,.10),transparent 70%),radial-gradient(120% 90% at 50% 40%,#6c8f3c 0%,#3f5e22 58%,#12200a 100%);overflow:hidden;touch-action:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
 .panel{overflow-y:auto;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .view{padding:22px 26px 26px;display:none}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit}
 .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer;font-size:14px}
 .chip i{width:11px;height:11px;border-radius:50%;flex:none}
 .chip:hover{border-color:var(--acc3)}.chip[aria-pressed=true]{border-color:var(--acc3);background:color-mix(in srgb,var(--acc3) 14%,var(--bg));font-weight:700}
-.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);box-shadow:0 1px 2px rgba(58,57,34,.06),0 8px 24px -18px rgba(58,57,34,.35)}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);box-shadow:0 1px 2px rgba(63,94,34,.06),0 8px 24px -18px rgba(63,94,34,.35)}
 .card p{margin:8px 0}
 .card.in{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 .card h2{display:flex;gap:10px;align-items:center}.card h2 i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 0%,transparent)}
@@ -67,15 +67,15 @@ button{font:inherit;color:inherit}
 .ov .on{border-color:var(--acc)}
 .views{left:12px;bottom:12px}
 .toggles{right:12px;top:12px}
-.hint{left:12px;top:12px;color:#ecc5c6;font-size:13px;background:rgba(16,15,8,.6);padding:6px 10px;border-radius:8px;pointer-events:none}
+.hint{left:12px;top:12px;color:#fbb6c1;font-size:13px;background:rgba(16,15,8,.6);padding:6px 10px;border-radius:8px;pointer-events:none}
 .tip{position:absolute;pointer-events:none;z-index:4;background:#fff;color:#46403c;border-left:4px solid var(--acc);padding:5px 10px;border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap;transform:translate(12px,-120%);display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .lbl{position:absolute;z-index:2;pointer-events:none;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 1px 3px #000,0 0 8px #000;display:none}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:#ecc5c6;z-index:5;font-size:15px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#fbb6c1;z-index:5;font-size:15px}
 /* decoder */
 .demo{display:grid;gap:12px}
-.cv{width:100%;border-radius:12px;background:#26251a;display:block;border:1px solid #3a3828}
+.cv{width:100%;border-radius:12px;background:#243a16;display:block;border:1px solid #33452a}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.pad{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,#5a5836 0%,#3a3922 70%);border:2px solid #7c7a52;position:relative;touch-action:none;cursor:grab;flex:none}
+.pad{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,#6c8f3c 0%,#3f5e22 70%);border:2px solid #76a24a;position:relative;touch-action:none;cursor:grab;flex:none}
 .pad span{position:absolute;width:40px;height:40px;border-radius:50%;background:#fbf8f5;left:44px;top:44px;box-shadow:0 0 0 4px rgba(241,220,220,.35),0 0 16px rgba(245,236,220,.45);pointer-events:none}
 .ctl{display:grid;gap:10px;flex:1 1 180px}
 .ctl label{display:grid;gap:2px;font-size:14px}
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit}
 .steps{margin:0;padding-left:20px;font-size:15px}
 .steps li{margin:6px 0}
 .btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700}
-:focus-visible{outline:3px solid light-dark(#945a59,#ecc5c6);outline-offset:2px}
+:focus-visible{outline:3px solid light-dark(#c4485d,#fbb6c1);outline-offset:2px}
 .foot{margin-top:auto;padding:16px 22px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .foot details{margin-top:8px}
 .foot summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px}
@@ -110,7 +110,7 @@ button{font:inherit;color:inherit}
 /* AI + hand and Learn tabs */
 .pipe{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:13px;font-weight:700}
 .pipe li{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.pipe b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#945a59;color:#fbf8f5;font-size:12px}
+.pipe b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c4485d;color:#fbf8f5;font-size:12px}
 .seg{border:1px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px}
 .seg legend{font-weight:700;font-size:14px;padding:0 4px}
 .seg label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer;font-size:15px}
@@ -119,7 +119,7 @@ button{font:inherit;color:inherit}
 .think .btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
 .think .btn:hover{background:color-mix(in srgb,var(--c) 16%,var(--bg))}
 .think i{width:10px;height:10px;border-radius:50%;flex:none}
-.btn.grad{background:#945a59;color:#fbf8f5;border:0}.btn.grad:hover{background:#3a3922}
+.btn.grad{background:#c4485d;color:#fbf8f5;border:0}.btn.grad:hover{background:#3f5e22}
 .btn:disabled{opacity:.6;cursor:progress}
 .aiout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
 .probs{display:grid;gap:7px}

@@ -16,9 +16,9 @@ stage.appendChild(renderer.domElement);
 renderer.domElement.tabIndex=0;renderer.domElement.setAttribute("aria-label","3D brain model. Drag to rotate.");
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(34,1,0.1,50);
-scene.add(new THREE.HemisphereLight(0xeef3ff,0x26251a,0.75));
+scene.add(new THREE.HemisphereLight(0xeef3ff,0x243a16,0.75));
 const key=new THREE.DirectionalLight(0xffffff,0.9);key.position.set(3,4,5);scene.add(key);
-const rim=new THREE.DirectionalLight(0x67734d,0.55);rim.position.set(-4,1,-4);scene.add(rim);
+const rim=new THREE.DirectionalLight(0x5b9a3a,0.55);rim.position.set(-4,1,-4);scene.add(rim);
 const root=new THREE.Group();root.position.y=0.18;scene.add(root);
 
 const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -65,10 +65,10 @@ const cmat=new THREE.MeshPhysicalMaterial({vertexColors:true,color:0xbab0a8,roug
 const cortex=new THREE.Mesh(cg,cmat);root.add(cortex);
 /* floor glow + drifting particles */
 /* pink rim light from behind */
-{const rl=new THREE.DirectionalLight(0xdda8aa,0.75);rl.position.set(0,2,-5);scene.add(rl);}
-{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(185,200,157,.38)");gr.addColorStop(1,"rgba(185,200,157,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);
+{const rl=new THREE.DirectionalLight(0xf594a3,0.75);rl.position.set(0,2,-5);scene.add(rl);}
+{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(169,219,121,.38)");gr.addColorStop(1,"rgba(169,219,121,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);
  const fl=new THREE.Mesh(new THREE.PlaneGeometry(3.2,3.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));fl.rotation.x=-Math.PI/2;fl.position.y=-1.55;root.add(fl);}
-const dust=(()=>{const n=700,pos=new Float32Array(n*3),col=new Float32Array(n*3);const a=new THREE.Color("#dda8aa"),b=new THREE.Color("#fbe6e7");
+const dust=(()=>{const n=700,pos=new Float32Array(n*3),col=new Float32Array(n*3);const a=new THREE.Color("#f594a3"),b=new THREE.Color("#ffe3e8");
  for(let i=0;i<n;i++){const r=16+Math.random()*10,t=Math.random()*6.283,u=Math.acos(2*Math.random()-1);pos.set([r*Math.sin(u)*Math.cos(t),r*Math.cos(u)*0.7,r*Math.sin(u)*Math.sin(t)],i*3);const c=a.clone().lerp(b,Math.random());col.set([c.r,c.g,c.b],i*3)}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setAttribute("color",new THREE.BufferAttribute(col,3));
  const p=new THREE.Points(g,new THREE.PointsMaterial({size:0.14,map:(()=>{const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d"),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(0.4,"rgba(255,255,255,.5)");gr.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=gr;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})(),vertexColors:true,transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(p);return p})();
@@ -144,21 +144,21 @@ addMarker("spine",[disc(surf("motor",[0.3,0.56,-0.02])),disc(surf("motor",[-0.3,
 { // stentrode in the superior sagittal sinus
  let best=0,bd=1e9;for(let i=0;i<NV;i++){const d=(cp.getX(i))**2+(cp.getY(i)-0.7)**2+(cp.getZ(i)+0.02)**2;if(d<bd){bd=d;best=i}}
  const top=new THREE.Vector3(0,cp.getY(best)+0.04,cp.getZ(best));
- const st=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.3,16,6,true),new THREE.MeshStandardMaterial({color:0xb9c89d,wireframe:true}));st.rotation.x=Math.PI/2+0.25;st.position.copy(top);
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.3,16,6,true),new THREE.MeshStandardMaterial({color:0xa9db79,wireframe:true}));st.rotation.x=Math.PI/2+0.25;st.position.copy(top);
  addMarker("stent",[st]);
 }
 { // DBS leads
  const objs=[];for(const s of[-1,1]){const a=new THREE.Vector3(s*0.32,0.75,0.12),b=new THREE.Vector3(s*0.1,-0.1,-0.02);
-  const m=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,a.distanceTo(b),10),new THREE.MeshStandardMaterial({color:0xdda8aa,emissive:0x3d2020}));
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,a.distanceTo(b),10),new THREE.MeshStandardMaterial({color:0xf594a3,emissive:0x3d2020}));
   m.position.copy(a).add(b).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),a.clone().sub(b).normalize());objs.push(m);
-  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.025,16,12),new THREE.MeshStandardMaterial({color:0xdbe7ff,emissive:0x945a59}));tip.position.copy(b);objs.push(tip);}
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.025,16,12),new THREE.MeshStandardMaterial({color:0xdbe7ff,emissive:0xc4485d}));tip.position.copy(b);objs.push(tip);}
  addMarker("dbs",objs);
 }
 
 /* ---------- state & painting ---------- */
 const st={tab:"explore",sel:-1,hover:-1,dev:null,xray:false,labels:false,act:0,touch:0};
-const tissue=new THREE.Color("#e6dfd8"),tmp=new THREE.Color(),cols=R.map(r=>new THREE.Color(r.color)),bciCols=BCI.map(b=>new THREE.Color(b[1]));
-const grey=new THREE.Color("#45412e"),hot=new THREE.Color("#f4b8bb"),cool=new THREE.Color("#b9c89d");
+const tissue=new THREE.Color("#ece4dc"),tmp=new THREE.Color(),cols=R.map(r=>new THREE.Color(r.color)),bciCols=BCI.map(b=>new THREE.Color(b[1]));
+const grey=new THREE.Color("#e6d9cc"),hot=new THREE.Color("#ff8fa3"),cool=new THREE.Color("#a9db79");
 function regColor(ri,out){
  if(st.tab==="bci"){out.copy(tissue).lerp(bciCols[R[ri].b],0.82);
   if(st.dev){const dr=DEV.find(d=>d.id===st.dev).reg;if(R[ri].id!==dr&&!(st.dev==="speech"&&R[ri].id==="premotor")&&!(st.dev==="dbs"&&R[ri].id==="thalamus"))out.multiplyScalar(0.55);}
@@ -292,7 +292,7 @@ const N=32,neur=[];for(let i=0;i<N;i++){const pd=(i/N)*Math.PI*2+(Math.random()-
 const D={ix:0,iy:0,kx:0,ky:0,px:0,py:0,vx:0,vy:0,dvx:0,dvy:0,tx:0,ty:0,t0:0,hits:0,times:[],err:null,contact:0,W:360,H:240,dpr:1,spk:new Uint8Array(N)};
 function sizeDemo(){D.dpr=Math.min(devicePixelRatio,2);const w=work.clientWidth||360;D.W=w;D.H=Math.round(Math.min(280,Math.max(200,w*0.62)));
  work.width=w*D.dpr;work.height=D.H*D.dpr;work.style.height=D.H+"px";ras.width=w*D.dpr;ras.height=128*D.dpr;ras.style.height="128px";
- rx.fillStyle="#26251a";rx.fillRect(0,0,ras.width,ras.height);if(!D.tx)newTarget();}
+ rx.fillStyle="#243a16";rx.fillRect(0,0,ras.width,ras.height);if(!D.tx)newTarget();}
 function newTarget(){const m=30;let x,y;do{x=m+Math.random()*(D.W-2*m);y=m+Math.random()*(D.H-2*m)}while(Math.hypot(x-D.px,y-D.py)<D.W*0.3&&D.px);D.tx=x;D.ty=y;D.t0=performance.now();if(!D.px){D.px=D.W/2;D.py=D.H/2}}
 const keys=new Set();
 addEventListener("keydown",e=>{if(st.tab!=="demo")return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&document.activeElement.type!=="checkbox"&&document.activeElement.type!=="range"&&false)return;
@@ -334,23 +334,23 @@ function stepDemo(dt){
  D.ia=ia;D.im=im;
 }
 function drawDemo(){
- const g=wx,W=D.W,H=D.H;g.setTransform(D.dpr,0,0,D.dpr,0,0);g.fillStyle="#26251a";g.fillRect(0,0,W,H);
- g.strokeStyle="#3a3922";g.lineWidth=1;for(let x=20;x<W;x+=20){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=20;y<H;y+=20){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ const g=wx,W=D.W,H=D.H;g.setTransform(D.dpr,0,0,D.dpr,0,0);g.fillStyle="#243a16";g.fillRect(0,0,W,H);
+ g.strokeStyle="#3f5e22";g.lineWidth=1;for(let x=20;x<W;x+=20){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=20;y<H;y+=20){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
  const pulse=0.5+0.5*Math.sin(performance.now()/250);
- g.fillStyle=`rgba(236,197,198,${0.18+0.12*pulse})`;g.beginPath();g.arc(D.tx,D.ty,24+4*pulse,0,7);g.fill();
- g.strokeStyle="#ecc5c6";g.lineWidth=2.5;g.beginPath();g.arc(D.tx,D.ty,18,0,7);g.stroke();
- g.fillStyle="#ecc5c6";g.beginPath();g.arc(D.tx,D.ty,5,0,7);g.fill();
- if(D.contact>0){g.strokeStyle=$("touch").checked?"#fbe6e7":"#ecc5c6";g.lineWidth=4;g.beginPath();g.arc(D.tx,D.ty,24,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,D.contact/0.35));g.stroke()}
+ g.fillStyle=`rgba(251,182,193,${0.18+0.12*pulse})`;g.beginPath();g.arc(D.tx,D.ty,24+4*pulse,0,7);g.fill();
+ g.strokeStyle="#fbb6c1";g.lineWidth=2.5;g.beginPath();g.arc(D.tx,D.ty,18,0,7);g.stroke();
+ g.fillStyle="#fbb6c1";g.beginPath();g.arc(D.tx,D.ty,5,0,7);g.fill();
+ if(D.contact>0){g.strokeStyle=$("touch").checked?"#ffe3e8":"#fbb6c1";g.lineWidth=4;g.beginPath();g.arc(D.tx,D.ty,24,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,D.contact/0.35));g.stroke()}
  if(D.im>0.05){g.strokeStyle="rgba(255,255,255,.35)";g.setLineDash([4,4]);g.lineWidth=2;g.beginPath();g.moveTo(D.px,D.py);g.lineTo(D.px+Math.cos(D.ia)*60*D.im,D.py-Math.sin(D.ia)*60*D.im);g.stroke();g.setLineDash([])}
- const vm=Math.hypot(D.vx,D.vy);if(vm>0.02){g.strokeStyle="#ecc5c6";g.lineWidth=3;g.beginPath();g.moveTo(D.px,D.py);g.lineTo(D.px+D.vx*70,D.py-D.vy*70);g.stroke()}
+ const vm=Math.hypot(D.vx,D.vy);if(vm>0.02){g.strokeStyle="#fbb6c1";g.lineWidth=3;g.beginPath();g.moveTo(D.px,D.py);g.lineTo(D.px+D.vx*70,D.py-D.vy*70);g.stroke()}
  // robotic hand: palm + fingers
  g.save();g.translate(D.px,D.py);g.fillStyle="#d9dfe6";g.strokeStyle="#b5aa9f";g.lineWidth=1.5;
  g.beginPath();g.roundRect?g.roundRect(-9,-6,18,16,4):g.rect(-9,-6,18,16);g.fill();g.stroke();
  for(let k=0;k<4;k++){g.fillRect(-8+k*4.6,-15,3.4,9)}g.fillRect(8,-3,7,3.4);g.restore();
  if(D.flash>0.05){g.fillStyle=`rgba(74,222,128,${D.flash*0.25})`;g.fillRect(0,0,W,H)}
- g.fillStyle="#ecc5c6";g.font="13px 'Times New Roman', Tinos, serif";g.fillText("dashed: what you imagine   blue: what the decoder reads",10,H-10);
+ g.fillStyle="#fbb6c1";g.font="13px 'Times New Roman', Tinos, serif";g.fillText("dashed: what you imagine   blue: what the decoder reads",10,H-10);
  // raster scroll
- const sh=2*D.dpr;rx.drawImage(ras,-sh,0);rx.fillStyle="#26251a";rx.fillRect(ras.width-sh,0,sh,ras.height);
+ const sh=2*D.dpr;rx.drawImage(ras,-sh,0);rx.fillStyle="#243a16";rx.fillRect(ras.width-sh,0,sh,ras.height);
  const rh=ras.height/N;for(let i=0;i<N;i++)if(D.spk[i]){rx.fillStyle=neur[i].c;rx.fillRect(ras.width-sh,i*rh+1,sh,Math.max(1,rh-2))}
 }
 addEventListener("resize",()=>{if(st.tab==="demo")sizeDemo();if(st.tab==="ai")sizeAI()});
@@ -370,7 +370,7 @@ function placeLabels(){
 
 /* ---------- AI + prosthetic hand (pattern classifier) ---------- */
 document.querySelectorAll(".srcs").forEach(el=>{el.outerHTML=srcList(el.dataset.src.split(",").filter(k=>S[k]))});
-const MOVES=[["Rest","#b5aa9f"],["Grip","#67734d"],["Open","#b9787a"],["Pinch","#67734d"]];
+const MOVES=[["Rest","#b5aa9f"],["Grip","#5b9a3a"],["Open","#e46a7e"],["Pinch","#5b9a3a"]];
 const POSE=[[0.25,0.3,0.3,0.3,0.3],[0.9,1,1,1,1],[0,0,0,0,0],[0.7,0.6,0.05,0.05,0.05]];/* thumb..little finger flex */
 const AC=8,A={mode:"eeg",cent:null,tries:0,ok:0,think:-1,pred:-1,p:[.25,.25,.25,.25],flex:POSE[0].slice(),tgt:POSE[0].slice(),feat:new Array(AC).fill(0.5),t:0,busy:false,dpr:1};
 const prng=(s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296})(7);
@@ -401,25 +401,25 @@ function think(k){if(A.busy)return;A.think=k;A.t=0;const x=sample(k);A.feat=x;
  A.tgt=POSE[A.pred].slice();showProbs();}
 $("think").addEventListener("click",e=>{const b=e.target.closest("button");if(b)think(+b.dataset.k)});
 addEventListener("keydown",e=>{if(st.tab!=="ai"||!/^[1-4]$/.test(e.key))return;think(+e.key-1)});
-function drawSig(dt){const W=sig.width,H=sig.height,d=A.dpr;sx.drawImage(sig,-2*d,0);sx.fillStyle="#26251a";sx.fillRect(W-2*d,0,2*d,H);A.t+=dt;
- const cols=["#dda8aa","#b9c89d","#fbf8f5","#8e9a6f"],rows=4,rh=H/rows,act=A.think>=0;
+function drawSig(dt){const W=sig.width,H=sig.height,d=A.dpr;sx.drawImage(sig,-2*d,0);sx.fillStyle="#243a16";sx.fillRect(W-2*d,0,2*d,H);A.t+=dt;
+ const cols=["#f594a3","#a9db79","#fbf8f5","#7fbf55"],rows=4,rh=H/rows,act=A.think>=0;
  for(let c=0;c<rows;c++){const f=act?A.feat[c*2]:0.5,y0=rh*(c+0.5);let y;
   if(A.mode==="eeg"){const amp=(0.18+0.5*f)*rh*0.5;y=y0+amp*Math.sin(A.t*2*Math.PI*(9+c))+gauss()*rh*0.09*(1+0.6*noiseOf()/0.3)}
   else{const rate=act?4+60*f:6;y=y0+gauss()*rh*0.04;if(Math.random()<rate*dt*2)y=y0-rh*0.4}
   if(!A.ly)A.ly=[];const ly=A.ly[c]??y0;sx.strokeStyle=cols[c];sx.lineWidth=1.4*d;sx.beginPath();sx.moveTo(W-3*d,ly);sx.lineTo(W-d,y);sx.stroke();A.ly[c]=y}}
 function drawHand(dt){const k=1-Math.exp(-dt*7);for(let i=0;i<5;i++)A.flex[i]+=(A.tgt[i]-A.flex[i])*k;
  const g=hx,W=hand.width/A.dpr,H=hand.height/A.dpr;g.setTransform(A.dpr,0,0,A.dpr,0,0);
- const bg=g.createRadialGradient(W/2,H*0.6,10,W/2,H*0.6,W*0.7);bg.addColorStop(0,"#5a5836");bg.addColorStop(1,"#26251a");g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const bg=g.createRadialGradient(W/2,H*0.6,10,W/2,H*0.6,W*0.7);bg.addColorStop(0,"#6c8f3c");bg.addColorStop(1,"#243a16");g.fillStyle=bg;g.fillRect(0,0,W,H);
  const s=Math.min(W/190,H/200),cx=W/2,by=H-14;g.save();g.translate(cx,by);g.scale(s,s);
  const metal=g.createLinearGradient(-50,0,50,0);metal.addColorStop(0,"#c3ccd4");metal.addColorStop(0.5,"#f4f6f8");metal.addColorStop(1,"#8f9ca8");
- g.fillStyle="#5a5836";g.fillRect(-26,-30,52,30);/* wrist */
+ g.fillStyle="#6c8f3c";g.fillRect(-26,-30,52,30);/* wrist */
  g.fillStyle=metal;g.beginPath();g.roundRect(-38,-92,76,66,14);g.fill();
- const glow=A.pred>=0?MOVES[A.pred][1]:"#945a59";g.fillStyle=glow;g.globalAlpha=0.9;g.beginPath();g.arc(0,-58,7,0,7);g.fill();g.globalAlpha=1;
+ const glow=A.pred>=0?MOVES[A.pred][1]:"#c4485d";g.fillStyle=glow;g.globalAlpha=0.9;g.beginPath();g.arc(0,-58,7,0,7);g.fill();g.globalAlpha=1;
  const seg=(len,w)=>{g.fillStyle=metal;g.beginPath();g.roundRect(-w/2,-len,w,len,w/2);g.fill();g.fillStyle=glow;g.beginPath();g.arc(0,-2,2.6,0,7);g.fill();g.translate(0,-len+2)};
  const L=[44,58,64,60,48],X=[0,-27,-9,9,27];
  for(let i=1;i<5;i++){const fl=A.flex[i],vis=L[i]*(1-0.72*fl);g.save();g.translate(X[i],-90);g.rotate((i-2.5)*0.13*(1-fl));for(let j=0;j<3;j++)seg(vis/3+2,13-j);g.restore()}
  {const fl=A.flex[0];g.save();g.translate(-34,-48);g.rotate(-1.0+1.45*fl);for(let j=0;j<2;j++)seg(L[0]*(1-0.25*fl)/2+2,14-j);g.restore()}
- g.restore();g.fillStyle="#ecc5c6";g.font="13px 'Times New Roman', Tinos, serif";g.fillText(A.pred>=0?"Command: "+MOVES[A.pred][0]:"Waiting for a command",10,18);}
+ g.restore();g.fillStyle="#fbb6c1";g.font="13px 'Times New Roman', Tinos, serif";g.fillText(A.pred>=0?"Command: "+MOVES[A.pred][0]:"Waiting for a command",10,18);}
 showProbs();
 
 let last=performance.now(),fr=0,intro=matchMedia("(prefers-reduced-motion: reduce)").matches?1:0;
